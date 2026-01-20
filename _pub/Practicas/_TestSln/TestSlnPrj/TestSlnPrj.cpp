@@ -1,0 +1,72 @@
+#include "TestSlnPrj.h"
+
+int main(int argc, char* argv[], char* envp[])
+{
+	setlocale(LC_ALL, "Spanish");
+
+	if (argc < 3)
+	{
+		printf("Error: Debe indicar uvus, nroDePractica, rutaDeMSBuild\n"
+			"\nPor favor, pulse la tecla ENTRAR para terminar ...\n");
+		(void)getchar();
+		return 1;
+	}
+	bool modoTest = false;
+	if (argc > 4)
+	{
+		modoTest = CompareStringA(LOCALE_SYSTEM_DEFAULT, LINGUISTIC_IGNORECASE,
+			argv[4], sizeof(argv[4]), "test", sizeof("test")) == CSTR_EQUAL;
+	}
+	ss::Dbg dbg(true);
+	int nroPractica = (int) argv[2];
+	int res;
+	if (!dbg.CompruebaSolucion(argv[3], nroPractica, argv[2], modoTest))
+	{
+		// CompruebaSolucion devolvió 0
+		printf("Solución compilada correctamente\n");
+		res = 0;
+	}
+	else
+	{
+		printf("Solución incorrecta\n");
+		res = 1;
+	}
+
+	printf("\nPor favor, pulse la tecla ENTRAR para terminar ...\n");
+	(void)getchar();  // printf y getchar=> necesitan #include <stdio.h>
+	return res;
+}
+
+
+
+
+
+
+
+
+
+
+
+//// Un experimento con estructuras y uniones
+//struct {
+//	int entero;
+//	char car;
+//} vEstructura = { 256, 1 }; // Define + inicializa la estructura
+//union {
+//	int entero;
+//	char car;
+//}  vUnion = { 256 }; // Define + inicializa la unión
+
+//vUnion.car = 1;
+//printf("Estructura: %d Tam: %d\n", 
+//	vEstructura.entero, sizeof(vEstructura));
+//printf("Union: %d Tam: %d\n", 
+//	vUnion.entero, sizeof(vUnion));
+
+//ss::Dbg dbg(true);
+//dbg.CronoInicio();
+//Sleep(1200); // Espera 1.2 segundos
+//dbg.CronoFin();
+//dbg.Print("Tiempo transcurrido: %f segundos\n", dbg.CronoSegs);
+//
+//path ruta(argv[0]);  // NO comentar esta línea
